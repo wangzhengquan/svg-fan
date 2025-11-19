@@ -1,0 +1,5 @@
+{
+  "name": "AeroBreeze Simulator",
+  "description": "A realistic, interactive electric fan simulator featuring physics-based inertia, adjustable speed controls, and high-fidelity SVG graphics.",
+  "requestFramePermissions": []
+}
