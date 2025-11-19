@@ -39,9 +39,9 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({ isOn, speedLevel, on
           <span>RPM High</span>
         </div>
         
-        <div className="relative h-12 flex items-center">
-           {/* Track Background */}
-           <div className="absolute w-full h-3 bg-slate-900 rounded-full shadow-inner border border-slate-800 overflow-hidden">
+        <div className="relative h-12 w-full">
+           {/* Track Background (Centered Vertically) */}
+           <div className="absolute top-1/2 left-0 -translate-y-1/2 w-full h-3 bg-slate-900 rounded-full shadow-inner border border-slate-800 overflow-hidden">
               {/* Fill Bar */}
               <div 
                 className="h-full bg-gradient-to-r from-sky-900 to-sky-500 transition-all duration-100 ease-linear opacity-80"
@@ -49,19 +49,19 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({ isOn, speedLevel, on
               />
            </div>
            
-           {/* Range Input */}
+           {/* Range Input (Covers Entire Area) */}
            <input
             type="range"
             min="1"
             max="100"
             value={speedLevel}
             onChange={(e) => onSpeedChange(Number(e.target.value))}
-            className="relative w-full h-full opacity-0 cursor-pointer z-20"
+            className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-20 m-0 p-0"
           />
 
-          {/* Custom Thumb (Visual Only) */}
+          {/* Custom Thumb (Visual Only - Centered Vertically) */}
           <div 
-            className="absolute h-8 w-8 bg-slate-200 rounded-full shadow-lg border-4 border-slate-800 pointer-events-none transition-all duration-75 ease-linear z-10"
+            className="absolute top-1/2 -translate-y-1/2 h-8 w-8 bg-slate-200 rounded-full shadow-lg border-4 border-slate-800 pointer-events-none transition-all duration-75 ease-linear z-10"
             style={{ left: `calc(${speedLevel}% - 16px)` }}
           >
              <div className="w-full h-full flex items-center justify-center">
